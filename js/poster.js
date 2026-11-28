@@ -1,4 +1,4 @@
-// Version: 3.6.0 | Last Modified: 2026-11-21 22:51 HKT | File: js/poster.js | App: VibeBracket Arena
+// Version: 3.17.0 | Last Modified: 2026-11-28 10:31 HKT | File: js/poster.js | App: VibeBracket Arena
 /**
  * File: js/poster.js
  * Description: Multi-format (9:16 Story 1080x1920, 1:1 Square 1080x1080, 4:5 Portrait 1080x1350) & 4K (2160x3840) HTML5 Canvas Viral Share Poster generator with 4 Co-Star Hero Composition Presets, Live Photo Sliders (POD2-402), and 32-Seed Tier-List Poster Exporter with "🔥 Robbery Fixed" badges (POD2-403).
@@ -1190,7 +1190,181 @@ window.VibePoster = (() => {
     };
   }
 
+
+  function exportTierListPngCard(opts) {
+    const o = opts || {};
+    const W = 1080;
+    const H = 1350;
+    const topicTitle = String(o.topicTitle || 'VibeBracket Tier List').slice(0, 44);
+    const tiers = o.tiers || { S: [], A: [], B: [], C: [], D: [] };
+    let dataUrl = '';
+    if (typeof document !== 'undefined' && document.createElement) {
+      const c = document.createElement('canvas');
+      if (c && c.getContext) {
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#090d16';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#f8fafc';
+          ctx.textAlign = 'left';
+          ctx.font = 'bold 42px ' + CJK_SANS;
+          wrapCanvasText(ctx, topicTitle + ' · TIER LIST', 60, 86, W - 120, 48);
+          const colors = { S: '#f43f5e', A: '#fb923c', B: '#facc15', C: '#34d399', D: '#60a5fa' };
+          let y = 175;
+          ['S', 'A', 'B', 'C', 'D'].forEach(t => {
+            ctx.fillStyle = colors[t];
+            ctx.fillRect(60, y, 96, 176);
+            ctx.fillStyle = '#090d16';
+            ctx.font = 'bold 46px ' + CJK_SANS;
+            ctx.fillText(t, 92, y + 104);
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(168, y, W - 228, 176);
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '24px ' + CJK_SANS;
+            const list = (tiers[t] || []).map(x => (x && x.name) ? x.name : String(x)).join(' · ') || '—';
+            wrapCanvasText(ctx, list, 188, y + 48, W - 268, 34);
+            y += 196;
+          });
+          if (!o.hideWatermark) {
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 24px ' + CJK_SANS;
+            ctx.fillText('VibeBracket Arena · by NetHustle', 60, H - 56);
+          }
+          if (typeof c.toDataURL === 'function') dataUrl = c.toDataURL('image/png');
+        }
+      }
+    }
+    return {
+      ok: true,
+      format: 'png',
+      width: W,
+      height: H,
+      filename: 'vibebracket_tier_list.png',
+      dataUrl
+    };
+  }
+
+
+  function exportMatchupPollCard(opts) {
+    const o = opts || {};
+    const W = 1080;
+    const H = 1350;
+    const topicTitle = String(o.topicTitle || 'VibeBracket 1v1 Poll').slice(0, 44);
+    const leftName = String(o.leftName || 'Contender A').slice(0, 28);
+    const rightName = String(o.rightName || 'Contender B').slice(0, 28);
+    const leftSeed = Number(o.leftSeed) || 1;
+    const rightSeed = Number(o.rightSeed) || 32;
+    let dataUrl = '';
+    if (typeof document !== 'undefined' && document.createElement) {
+      const c = document.createElement('canvas');
+      if (c && c.getContext) {
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#090d16';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#f8fafc';
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 42px ' + CJK_SANS;
+          wrapCanvasText(ctx, topicTitle.toUpperCase(), W / 2, 110, W - 120, 48);
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = 'bold 28px ' + CJK_SANS;
+          ctx.fillText('WHO ADVANCES? VOTE IN REPLIES', W / 2, 200);
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(72, 270, W - 144, 380);
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = 'bold 30px ' + CJK_SANS;
+          ctx.fillText('SEED #' + leftSeed, W / 2, 360);
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = 'bold 52px ' + CJK_SANS;
+          wrapCanvasText(ctx, leftName, W / 2, 460, W - 220, 58);
+          ctx.fillStyle = '#f43f5e';
+          ctx.font = 'bold 48px ' + CJK_SANS;
+          ctx.fillText('⚡ VS ⚡', W / 2, 715);
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(72, 770, W - 144, 380);
+          ctx.fillStyle = '#fb923c';
+          ctx.font = 'bold 30px ' + CJK_SANS;
+          ctx.fillText('SEED #' + rightSeed, W / 2, 860);
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = 'bold 52px ' + CJK_SANS;
+          wrapCanvasText(ctx, rightName, W / 2, 960, W - 220, 58);
+          if (!o.hideWatermark) {
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 24px ' + CJK_SANS;
+            ctx.fillText('VibeBracket Arena · by NetHustle', W / 2, H - 64);
+          }
+          if (typeof c.toDataURL === 'function') dataUrl = c.toDataURL('image/png');
+        }
+      }
+    }
+    return {
+      ok: true,
+      format: 'png',
+      width: W,
+      height: H,
+      filename: 'vibebracket_1v1_poll_card.png',
+      dataUrl
+    };
+  }
+
+
+  function exportRivalryDiffCard(diff) {
+    const d = diff || { agreementPct: 100, diffs: 0, rows: [] };
+    const W = 1080;
+    const H = 1350;
+    let dataUrl = '';
+    if (typeof document !== 'undefined' && document.createElement) {
+      const c = document.createElement('canvas');
+      if (c && c.getContext) {
+        c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        if (ctx) {
+          ctx.fillStyle = '#090d16';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#f8fafc';
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 46px ' + CJK_SANS;
+          ctx.fillText('HOW WE DIFFER · RIVALRY MATRIX', W / 2, 120);
+          ctx.fillStyle = '#38bdf8';
+          ctx.font = 'bold 64px ' + CJK_SANS;
+          ctx.fillText(d.agreementPct + '% AGREEMENT', W / 2, 230);
+          let y = 340;
+          (d.rows || []).forEach(r => {
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(80, y, W - 160, 120);
+            ctx.fillStyle = '#f8fafc';
+            ctx.textAlign = 'left';
+            ctx.font = 'bold 34px ' + CJK_SANS;
+            ctx.fillText(r.round + ' (' + r.matches + ' clashes)', 120, y + 72);
+            ctx.fillStyle = r.diffs > 0 ? '#fb7185' : '#34d399';
+            ctx.textAlign = 'right';
+            ctx.fillText(r.diffs + ' diffs', W - 120, y + 72);
+            y += 150;
+          });
+          ctx.fillStyle = '#94a3b8';
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 24px ' + CJK_SANS;
+          ctx.fillText('VibeBracket Arena · by NetHustle', W / 2, H - 64);
+          if (typeof c.toDataURL === 'function') dataUrl = c.toDataURL('image/png');
+        }
+      }
+    }
+    return {
+      ok: true,
+      format: 'png',
+      width: W,
+      height: H,
+      filename: 'vibebracket_rivalry_diff.png',
+      dataUrl
+    };
+  }
+
   return {
+    exportRivalryDiffCard,
+    exportMatchupPollCard,
+    exportTierListPngCard,
     wrapCanvasText,
     exportBracketTreePoster,
     exportVibeWrappedPassport,

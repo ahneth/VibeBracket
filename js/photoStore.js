@@ -1,4 +1,4 @@
-// Version: 3.6.0 | Last Modified: 2026-11-21 22:51 HKT | File: js/photoStore.js | App: VibeBracket Arena
+// Version: 3.17.0 | Last Modified: 2026-11-28 10:31 HKT | File: js/photoStore.js | App: VibeBracket Arena
 /**
  * File: js/photoStore.js
  * Description: Client-side IndexedDB photo vault with automatic localStorage, in-memory fallback, and topic-scoped multi-candidate seed URL array storage (POD2-201, POD2-401 & POD2-501).
