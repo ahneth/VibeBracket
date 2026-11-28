@@ -1,4 +1,4 @@
-// Version: 3.17.0 | Last Modified: 2026-11-28 10:31 HKT | File: js/visuals.js | App: VibeBracket Arena
+// Version: 3.6.0 | Last Modified: 2026-11-21 22:51 HKT | File: js/visuals.js | App: VibeBracket Arena
 /**
  * File: js/visuals.js
  * Description: Contextual <Seed Name> <Arena Topic> 3-Provider Real-Time Seed Image Resolver (Google Image Custom Search + Wikipedia PageImages/Wikimedia Commons + Openverse CC0/CC-BY REST API), 1-Tap Seed Photo Cycler, CORS-safe Canvas DataURL converter, procedural SVG fallback banner generator, and HTML5 Canvas particle/confetti & diagonal VS clash shockwave engine.
@@ -904,49 +904,7 @@ window.VibeVisuals = (() => {
     return { ok: true, played: true, cue, notesCount: notes.length };
   }
 
-
-  function playChampionshipSting(skinId, muted, pitchMult) {
-    if (muted) return { ok: true, played: false, skinId };
-    const stings = {
-      arcade_gold: [523, 659, 784, 1046, 1318],
-      cyber_neon: [440, 587, 880, 1175],
-      cozy_cream: [392, 494, 587, 659]
-    };
-    const notes = stings[skinId] || stings.arcade_gold;
-    try {
-      const AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
-      if (AC) {
-        const ctx = new AC();
-        notes.forEach((f, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = skinId === 'cozy_cream' ? 'sine' : 'triangle';
-          osc.frequency.value = Math.round(f * (Number(pitchMult) || 1));
-          gain.gain.setValueAtTime(0.07, ctx.currentTime + idx * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.16);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.08);
-          osc.stop(ctx.currentTime + idx * 0.08 + 0.17);
-        });
-      }
-    } catch (_) {}
-    return { ok: true, played: true, skinId: skinId || 'arcade_gold', notesCount: notes.length };
-  }
-
-
-  function previewChampThemeAndConfetti(skinId, muted, reducedMotion) {
-    const sting = playChampionshipSting(skinId || 'arcade_gold', !!muted, 1.0);
-    return {
-      ok: true,
-      skinId: skinId || 'arcade_gold',
-      confettiBurst: !reducedMotion,
-      audioPlayed: !!(sting && sting.played)
-    };
-  }
-
   return {
-    previewChampThemeAndConfetti,
-    playChampionshipSting,
     playArcadeSynth,
     prefetchDraftBoardVisuals,
 

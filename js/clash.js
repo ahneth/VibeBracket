@@ -1,4 +1,4 @@
-// Version: 3.17.0 | Last Modified: 2026-11-28 10:31 HKT | File: js/clash.js | App: VibeBracket Arena
+// Version: 3.6.0 | Last Modified: 2026-11-21 22:51 HKT | File: js/clash.js | App: VibeBracket Arena
 /**
  * File: js/clash.js
  * Description: Client-side contender photo crop/compression (<150KB) and animated Versus Clash transition controller.
