@@ -1,4 +1,4 @@
-<!-- Version: 3.6.0 | Last Modified: 2026-11-21 22:51 HKT | File: index.html | App: VibeBracket Arena -->
+<!-- Version: 3.18.0 | Last Modified: 2026-11-28 22:47 HKT | File: index.html | App: VibeBracket Arena -->
 <!--
   File: index.html
   Description: Main HTML entry point for VibeBracket Arena (by NetHustle Software Labs Ltd.).
@@ -14,6 +14,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22vbG%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2338bdf8%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23a855f7%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f43f5e%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22vbSpark%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fde047%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fb923c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230f172a%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2258%22%20height%3D%2258%22%20rx%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22url%28%23vbG%29%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M14%2018h10v10H14M14%2036h10v10H14M24%2023h8v18h-8M50%2018H40v10h10M50%2036H40v10h10M40%2023h-8v18h8%22%20fill%3D%22none%22%20stroke%3D%22url%28%23vbG%29%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2232%2C12%2037%2C26%2044%2C26%2030%2C48%2033%2C33%2025%2C33%22%20fill%3D%22url%28%23vbSpark%29%22%2F%3E%3C%2Fsvg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22vbG%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2338bdf8%22%2F%3E%3Cstop%20offset%3D%2250%25%22%20stop-color%3D%22%23a855f7%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f43f5e%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22vbSpark%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fde047%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fb923c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230f172a%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2258%22%20height%3D%2258%22%20rx%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22url%28%23vbG%29%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M14%2018h10v10H14M14%2036h10v10H14M24%2023h8v18h-8M50%2018H40v10h10M50%2036H40v10h10M40%2023h-8v18h8%22%20fill%3D%22none%22%20stroke%3D%22url%28%23vbG%29%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpolygon%20points%3D%2232%2C12%2037%2C26%2044%2C26%2030%2C48%2033%2C33%2025%2C33%22%20fill%3D%22url%28%23vbSpark%29%22%2F%3E%3C%2Fsvg%3E" />
   <title>VibeBracket Arena — Interactive Brackets, Tier Lists &amp; AI Posters by NetHustle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,10 +29,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark">VB</div>
+        <div class="brand-mark brand-logo-svg" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="vbG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient><linearGradient id="vbSpark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#fb923c"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0f172a"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="url(#vbG)" stroke-width="4"/><path d="M14 18h10v10H14M14 36h10v10H14M24 23h8v18h-8M50 18H40v10h10M50 36H40v10h10M40 23h-8v18h8" fill="none" stroke="url(#vbG)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="32,12 37,26 44,26 30,48 33,33 25,33" fill="url(#vbSpark)"/></svg></div>
         <div>
           <span class="brand-title">VibeBracket Arena</span>
-          <span class="brand-sub" id="brandVersionLabel">by NetHustle · v2.9.0</span>
+          <span class="brand-sub" id="brandVersionLabel">by NetHustle · v3.13.0</span>
         </div>
       </div>
 
@@ -51,7 +54,7 @@
           <summary title="Studio, Streamer &amp; Diagnostic Tools">⚙️ Studio</summary>
           <div class="studio-drawer-menu">
             <button type="button" class="btn btn-sm" id="btnToggleStreamer" title="Toggle Live Streamer HUD &amp; Hotkeys">Streamer: OFF</button>
-            <button type="button" class="btn btn-sm" id="btnToggleReducedMotion" title="Toggle Reduced Motion accessibility mode">🎞️ Motion: Full</button><button type="button" class="btn btn-sm" id="btnOpenLogs">Logs</button>
+            <button type="button" class="btn btn-sm" id="btnToggleDaylightMode" title="Toggle High-Contrast WCAG AAA Daylight Mode">☀️ Daylight: OFF</button><button type="button" class="btn btn-sm" id="btnToggleReducedMotion" title="Toggle Reduced Motion accessibility mode">🎞️ Motion: Full</button><button type="button" class="btn btn-sm" id="btnOpenLogs">Logs</button>
           </div>
         </details>
         <button type="button" class="btn btn-primary btn-sm" id="btnOpenPro">Pro</button>
@@ -123,17 +126,58 @@
               <strong style="font-size:0.9rem;color:#f8fafc;">📋 32-Seed Interactive Draft Board (Pre-Battle Roster Preview)</strong>
               <p class="section-sub">Inspect all 32 contenders and their live photos at a glance — click ✏️ Edit Seed to swap any contender or 📌 Pin URL to customize its portrait.</p>
             </div>
-            <span class="draft-board-status-pill photo-health-ok" id="draftBoardPhotoStatus">32 / 32 Verified Photos</span><button type="button" class="btn btn-sm" id="btnPrefetchDraftBoard" title="Prefetch verified Wikipedia/Wikidata visuals for all 32 Draft Board seeds (concurrency = 4)">⚡ Prefetch 32 Photos</button><button type="button" class="btn btn-sm" id="btnToggleSeedMode" title="Toggle Standard 1v32 Tournament Seeding vs Random Shuffle before Match 1">🔀 Seeding: Standard 1v32</button><button type="button" class="btn btn-sm" id="btnFixMissingPhotos" title="Smart 1-tap batch resolver for unverified Draft Board slots (Wikimedia / Commons / Openverse)">🩹 Fix Missing Photos</button><button type="button" class="btn btn-sm btn-primary" id="btnShareDraftLineup" title="Copy 1-click 32-Seed Lineup Share URL (#b=)">🔗 Share 32-Seed Lineup</button><button type="button" class="btn btn-sm" id="btnExportSaveJson" title="Download sanitized .vibebracket.json state">💾 Save .json</button><button type="button" class="btn btn-sm" id="btnImportSaveJson" title="Resume from .vibebracket.json file">📂 Resume .json</button><input type="file" id="inputImportSaveJson" accept=".json,.vibebracket.json" style="display:none;" /><button type="button" class="btn btn-sm" id="btnCloseDraftBoard">Hide Draft Board</button>
+            <span class="draft-board-status-pill photo-health-ok" id="draftBoardPhotoStatus">32 / 32 Verified Photos</span><button type="button" class="btn btn-sm" id="btnPrefetchDraftBoard" title="Prefetch verified Wikipedia/Wikidata visuals for all 32 Draft Board seeds (concurrency = 4)">⚡ Prefetch 32 Photos</button><button type="button" class="btn btn-sm" id="btnToggleSeedMode" title="Toggle Standard 1v32 Tournament Seeding vs Random Shuffle before Match 1">🔀 Seeding: Standard 1v32</button><button type="button" class="btn btn-sm" id="btnFixMissingPhotos" title="Smart 1-tap batch resolver for unverified Draft Board slots (Wikimedia / Commons / Openverse)">🩹 Fix Missing Photos</button><button type="button" class="btn btn-sm btn-primary" id="btnShareDraftLineup" title="Copy 1-click 32-Seed Lineup Share URL (#b=)">🔗 Share 32-Seed Lineup</button><button type="button" class="btn btn-sm" id="btnExportSaveJson" title="Download sanitized .vibebracket.json state">💾 Save .json</button><button type="button" class="btn btn-sm" id="btnExportRosterCsv" title="Export 32-seed roster as .csv">📄 Export .csv</button><button type="button" class="btn btn-sm" id="btnImportRosterCsvJson" title="Import 32-seed roster (.csv or .json)">📥 Import .csv/.json</button><button type="button" class="btn btn-sm" id="btnOpenRosterLibrary" title="Open Local Saved Roster Library (Up to 10 Custom Brackets)">📚 Roster Library</button><input type="file" id="inputImportRosterCsvJson" accept=".csv,.json" style="display:none;" /><button type="button" class="btn btn-sm" id="btnImportSaveJson" title="Resume from .vibebracket.json file">📂 Resume .json</button><input type="file" id="inputImportSaveJson" accept=".json,.vibebracket.json" style="display:none;" /><select class="select" id="coverEmojiSelect" aria-label="Bracket Cover Icon" style="width:auto;padding:0.2rem 0.4rem;"><option value="🏆">🏆</option><option value="🔥">🔥</option><option value="⚡">⚡</option><option value="🎮">🎮</option><option value="🍜">🍜</option></select><input type="color" id="coverAccentInput" value="#38bdf8" aria-label="Bracket Cover Accent Color" style="height:28px;width:32px;border:none;background:transparent;cursor:pointer;" /><button type="button" class="btn btn-sm" id="btnQuickRemixSwap" title="Swap 1–4 Draft Board contenders before Match 1">✨ Quick-Remix Swap</button><button type="button" class="btn btn-sm" id="btnCloseDraftBoard">Hide Draft Board</button>
           </div>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin:0.45rem 0;"><input class="input" id="draftCatalogSearch" type="search" placeholder="🔍 Search 34 built-in rosters..." style="flex:1;min-width:170px;" /><select class="select" id="draftCatalogCategory" aria-label="Filter Roster Category" style="width:auto;"><option value="all">All Categories</option><option value="anime">Anime &amp; Games</option><option value="music">Music &amp; Pop</option><option value="food">Food &amp; Drinks</option></select><span id="draftCatalogCount" style="font-size:0.78rem;color:#94a3b8;align-self:center;">34 rosters</span></div>
           <div class="draft-r1-preview" id="draftR1Preview">Round 1 (1v32): (1 vs 32) · (16 vs 17) · (8 vs 25) · (9 vs 24) · Top seeds meet in the Grand Final.</div>
           <div class="draft-board-grid" id="draftBoardGrid"></div>
         </div>
         <div id="matchupStage">
           <div class="round-transition-banner" id="roundTransitionBanner" role="status" aria-live="polite"></div>
-          <div class="tale-of-the-tape-bar" id="taleOfTheTapeBar" aria-label="Matchup Tale of the Tape"><span class="tape-hype-badge" id="tapeHypeBadge">⚖️ Coin-Flip Clash</span><span id="tapeDomainLabel">Verified 32-Seed Showdown</span><span class="tape-split-meter" id="tapeWinSplitLabel">Community Split: 50% vs 50%</span><span class="arena-hud-pill" id="dramaScorePill">🔥 Drama: 0/100</span><button type="button" class="btn btn-sm" id="btnUndoLastPick" title="Undo Last Pick (Shortcut: Z)">↩️ Undo (Z)</button></div>
-          <div class="arena-commentary-ticker" id="arenaCommentaryTicker" role="status" aria-live="polite"><span id="commentaryTickerBadge">🎙️ LIVE DESK</span><span id="commentaryTickerText">Opening Round of 32 — Every seed starts with a clean slate!</span></div>
+          <div class="mascot-hero-banner" id="mascotHeroBanner" aria-label="Mascot Buddy Stage">
+        <div id="mascotArenaCallout" class="mascot-callout" aria-live="polite"></div>
+        <div id="mascotCoHostBar" class="mascot-cohost-bar" aria-label="Mascot Co-Host Selector">
+          <button type="button" class="btn btn-sm" id="btnHostPip" data-host="pip" title="Pip-Bolt">⚡ Pip</button>
+          <button type="button" class="btn btn-sm" id="btnHostMochi" data-host="mochi" title="Snap-Mochi">📸 Mochi</button>
+          <button type="button" class="btn btn-sm" id="btnHostKitsune" data-host="kitsune" title="Neon-Kitsune">🦊 Kitsune</button>
+          <button type="button" class="btn btn-sm" id="btnHostAtlas" data-host="atlas" title="Captain Atlas">🐢 Atlas</button>
+        </div>
+      </div>
+      <div class="tale-of-the-tape-bar" id="taleOfTheTapeBar" aria-label="Arena Quick Controls">
+        <span class="tape-hype-badge" id="tapeHypeBadge">⚖️ Clash</span>
+        <span id="tapeDomainLabel">32-Seed Arena</span>
+        <span class="tape-split-meter" id="tapeWinSplitLabel">50% vs 50%</span>
+        <span class="arena-hud-pill" id="dramaScorePill">🔥 0/100</span>
+        <span id="milestoneToastBanner" class="milestone-toast-banner" aria-live="polite">R32</span>
+        <button type="button" class="btn btn-sm" id="btnUndoLastPick" title="Undo Last Pick (Z)">↩️ Undo</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnSurpriseArena" title="Random 32-Seed Bracket">🎲 Surprise</button>
+        <button type="button" class="btn btn-sm btn-primary" id="btnDailyBracket" title="Daily Featured Bracket">📅 Daily <span id="dailyStreakBadge">1🔥</span></button>
+        <button type="button" class="btn btn-sm" id="btnMoreControlsDrawer" aria-expanded="false" aria-controls="moreControlsDrawer" title="More Arena Tools">⚙️ More</button>
+      </div>
+      <div class="more-controls-drawer" id="moreControlsDrawer" hidden aria-label="More Arena Controls">
+        <button type="button" class="btn btn-sm" id="btnToggleBlindSeeds" title="Hide Seed Numbers">🕵️ Blind Seeds</button>
+        <button type="button" class="btn btn-sm" id="btnToggleClutchTieBreaker" title="Best-of-3 Finals">⚡ Clutch Finals</button>
+        <button type="button" class="btn btn-sm" id="btnCopyBracketSummary" title="Copy Top 4 Summary">📋 Copy Summary</button>
+        <button type="button" class="btn btn-sm" id="btnInstantRematch" title="Instant Rematch">🔁 Rematch</button>
+        <button type="button" class="btn btn-sm" id="btnToggleSeedingOrder" title="Toggle 1v32 or Shuffle">🎲 Seeding: 1v32</button>
+        <button type="button" class="btn btn-sm" id="btnResetPicksKeepRoster" title="Reset Picks">🔄 Reset Picks</button>
+        <button type="button" class="btn btn-sm" id="btnExportPollCard" title="Export Poll Card">🗳️ Poll Card</button>
+        <div id="oracleLockBar" class="oracle-lock-bar">
+          <input type="text" id="oracleSeedInput" maxlength="48" placeholder="Oracle pick..." style="width:110px;padding:0.25rem 0.45rem;border-radius:6px;" aria-label="Oracle Champion Prediction" />
+          <button type="button" class="btn btn-sm" id="btnLockOraclePrediction">🔮 Oracle</button>
+          <span id="oracleOutcomeBadge" class="reaction-heat-badge">🔮 None</span>
+        </div>
+        <div id="reactionEmoteBar" class="reaction-emote-bar" aria-label="Matchup Emotes">
+          <button type="button" class="btn btn-sm" id="btnEmoteFire" data-emote="🔥" title="Fire">🔥</button>
+          <button type="button" class="btn btn-sm" id="btnEmoteSkull" data-emote="💀" title="Upset">💀</button>
+          <button type="button" class="btn btn-sm" id="btnEmoteCrown" data-emote="👑" title="Crown">👑</button>
+          <button type="button" class="btn btn-sm" id="btnEmoteBolt" data-emote="⚡" title="Bolt">⚡</button>
+          <span id="reactionHeatBadge" class="reaction-heat-badge">🔥 0</span>
+        </div>
+      </div>
+          <div class="arena-commentary-ticker" id="arenaCommentaryTicker" role="status" aria-live="polite"><span id="commentaryTickerBadge">🎙️ LIVE DESK</span><span id="commentaryTickerText">Round of 32 — Pick!</span></div>
           <div class="crowd-consensus-toast" id="crowdConsensusToast" role="status" aria-live="polite"></div>
-          <div class="trophy-cabinet-modal" id="trophyCabinetModal" role="region" aria-label="Hall of Champions Trophy Cabinet"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><strong>🏆 Hall of Champions — Personal Trophy Cabinet</strong><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-primary" id="btnExportVibeWrapped">🪪 Export Vibe Wrapped</button><button type="button" class="btn btn-sm" id="btnCloseTrophyCabinet">✕ Close</button></div></div><div class="trophy-cabinet-grid" id="trophyCabinetGrid"></div></div>
+          <div class="trophy-cabinet-modal" id="trophyCabinetModal" role="region" aria-label="Hall of Champions Trophy Cabinet"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><strong>🏆 Hall of Champions — Personal Trophy Cabinet</strong><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-sm btn-primary" id="btnExportVibeWrapped">🪪 Export Vibe Wrapped</button><button type="button" class="btn btn-sm" id="btnCloseTrophyCabinet">✕ Close</button></div></div><div class="hof-leaderboard" id="hallOfFameLeaderboard"><strong>🏅 Best-of-All-Time Hall of Fame</strong><div id="hofLeaderboardList" style="margin-top:0.35rem;color:#cbd5e1;">Crown champions to build your leaderboard.</div></div><div style="display:flex;gap:0.4rem;margin:0.45rem 0;" id="trophyCabinetSearchBar"><input type="text" id="trophyCabinetSearchInput" maxlength="48" placeholder="Search Trophy Cabinet by champion or topic..." style="flex:1;padding:0.35rem 0.5rem;border-radius:6px;" aria-label="Search Trophy Cabinet" /><button type="button" class="btn btn-sm" id="btnFilterTrophyCabinet">🔍 Filter</button></div><div class="trophy-cabinet-grid" id="trophyCabinetGrid"></div></div>
           <div class="creator-pro-modal" id="creatorProModal" role="dialog" aria-label="Creator Pro 4K Upgrade Preview"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><strong>👑 Creator Pro — Transparent 4K & Watermark-Free Upgrade</strong><button type="button" class="btn btn-sm" id="btnCloseCreatorPro">✕ Close</button></div><div class="creator-pro-compare-grid"><div class="creator-pro-tier-card"><strong>Free Tier ($0.00 Forever)</strong><div>• 1080p Story/Square Posters &amp; 32-Seed Arenas<br/>• 100% Client-Side Privacy &amp; ?duel= Friend Duels<br/>• Subtle NetHustle Watermark Stamp</div></div><div class="creator-pro-tier-card"><strong>Creator Pro ($4.99 One-Time · $9.99/mo · $79.00/yr)</strong><div>• Ultra-Sharp 4K (2160×3840) Story &amp; Tier Posters<br/>• Zero Watermark + 3-Skin Custom Branding<br/>• Cancel anytime in 1 click · Zero dark patterns</div></div></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><button type="button" class="btn btn-sm btn-primary" id="btnCreatorProCheckoutPreview">💳 Preview Stripe Checkout ($9.99/mo or $79/yr)</button><span style="font-size:0.78rem;color:var(--text-muted);">No auto-charges · FTC &amp; HK Cap. 362 transparent terms</span></div></div>
           <div class="matchup-grid">
             <div class="contender-card-wrap" id="leftCardWrap"><button type="button" class="btn btn-sm mobile-photo-toggle" id="btnLeftPhotoToggle" aria-expanded="false" title="Edit Left Photo">📷</button>
@@ -204,10 +248,17 @@
               <button type="button" class="btn btn-primary" id="btnExportReceipt">🧾 Championship Receipt</button>
               <button type="button" class="btn btn-primary" id="btnRunItBackTop8">🔁 Run It Back (Top 8)</button>
               <button type="button" class="btn" id="btnRunItBackFlipped">🔄 Flipped-Seed Replay</button>
+              <button type="button" class="btn btn-primary" id="btnCopyHeadToHeadLink">⚔️ Copy #challenge= Link</button>
+              <button type="button" class="btn btn-primary" id="btnExportTierListPng">📊 Export Tier List PNG</button>
+              <select class="select" id="champSkinStingSelect" aria-label="Championship Skin & Audio Sting" style="width:auto;min-width:190px;"><option value="arcade_gold">🏆 Arcade Gold Sting</option><option value="cyber_neon">⚡ Cyber Neon Sting</option><option value="cozy_cream">☕ Cozy Cream Sting</option></select>
+              <button type="button" class="btn btn-sm" id="btnPreviewChampSting">🔊 Preview Sting</button><button type="button" class="btn btn-sm btn-primary" id="btnLiveConfettiPreview">🎉 Live Theme &amp; Confetti</button><button type="button" class="btn btn-sm btn-primary" id="btnExportRivalryDiff">📊 Export Rivalry Diff PNG</button><input class="input" id="champCustomQuoteInput" type="text" maxlength="90" placeholder="Add your 1-line victory quote..." style="max-width:240px;" /><label style="display:inline-flex;align-items:center;gap:0.3rem;font-size:0.76rem;color:#cbd5e1;">Pitch <input type="range" id="audioPitchSlider" min="0.7" max="1.4" step="0.05" value="1.0" style="width:78px;" /></label>
               <label style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.78rem;color:var(--text-muted);"><input type="checkbox" id="chkProNoWatermark" /> 👑 Watermark-Free Preview (Pro)</label>
               <button type="button" class="btn" id="btnCopySummary">Copy Results</button>
             </div>
           </div>
+
+          <div class="crowd-pick-bar" id="crowdPickBar" role="status" aria-live="polite">📊 Crowd Split: 50% vs 50% · 👑 Chalk Consensus</div>
+          <details class="matchup-history-drawer" id="matchupHistoryDrawer"><summary>📜 Matchup History &amp; Upset Log (31 Picks)</summary><div class="matchup-history-list" id="matchupHistoryList"></div></details>
 
           <div class="taste-archetype-card" id="tasteArchetypeCard" role="region" aria-label="Your Arena Taste Archetype Verdict">
             <span class="taste-archetype-badge">✨ Your Arena Taste Archetype</span>
@@ -215,6 +266,8 @@
             <p class="section-sub" id="tasteArchetypeDesc" style="margin-bottom:0.5rem;">You respect championship pedigree and dominant #1 seeds.</p>
             <div style="font-size:0.78rem;color:#bae6fd;font-weight:700;" id="tasteArchetypeStats">Upsets Picked: 0% · Signature Call: Pending</div>
           </div>
+
+          <div class="mvp-verdict-card" id="mvpVerdictCard" role="region" aria-label="Tournament MVP and Closest Match"><strong id="mvpVerdictTitle">🏅 Tournament MVP &amp; Closest Match</strong><p id="mvpVerdictStats" style="margin:0.25rem 0 0;font-size:0.84rem;color:#cbd5e1;">Complete 31 clashes to crown your MVP &amp; tightest upset.</p></div>
 
           <div class="rivalry-roast-card" id="rivalryRoastCard" role="region" aria-label="Rivalry Roast Hot-Take Quote Card">
             <span class="rivalry-roast-badge" id="rivalryRoastBadge">🔥 HOT TAKE VERDICT</span>
@@ -251,7 +304,7 @@
           <div>
             <h2 class="section-heading" id="treeTitle">Live Bracket Tree</h2>
             <p class="section-sub">Visual knockout path from opening round to Grand Champion (pinch or wheel to zoom, drag to pan).</p>
-            <div style="margin:0.4rem 0 0.7rem;"><button type="button" class="btn btn-sm btn-primary" id="btnExportTreePoster">🌳 Export 32-Seed Tree Poster</button></div>
+            <div style="margin:0.4rem 0 0.7rem;"><button type="button" class="btn btn-sm btn-primary" id="btnExportTreePoster">🌳 Export 32-Seed Tree Poster</button><div class="tree-round-scrubber" id="treeRoundScrubber" role="navigation" aria-label="Bracket Tree Round Scrubber"><button type="button" class="btn btn-sm tree-jump-btn" data-round="0">R32</button><button type="button" class="btn btn-sm tree-jump-btn" data-round="1">R16</button><button type="button" class="btn btn-sm tree-jump-btn" data-round="2">QF</button><button type="button" class="btn btn-sm tree-jump-btn" data-round="3">SF</button><button type="button" class="btn btn-sm tree-jump-btn" data-round="4">Final</button></div></div>
           </div>
           <div class="tree-controls">
             <button type="button" class="btn btn-sm" id="btnZoomOut" title="Zoom out">−</button>
@@ -524,10 +577,36 @@
   <script src="js/photoStore.js"></script>
   <script src="js/packSanitizer.js"></script>
   <script src="js/visuals.js"></script>
+  <script src="js/mascots.js"></script>
   <script src="js/state.js"></script>
   <script src="js/genai.js"></script>
   <script src="js/clash.js"></script>
   <script src="js/poster.js"></script>
   <script src="js/app.js"></script>
+
+  <div class="roster-library-modal" id="rosterLibraryModal" role="dialog" aria-modal="true" aria-label="Local Saved Roster Library">
+    <div class="roster-library-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <h3 style="margin:0;">📚 Saved Roster Library (Max 10)</h3>
+        <button type="button" class="btn btn-sm" id="btnCloseRosterLibrary">✕ Close</button>
+      </div>
+      <div style="display:flex;gap:0.5rem;margin-top:0.75rem;">
+        <input type="text" id="rosterLibraryTitleInput" maxlength="48" placeholder="Custom bracket title..." style="flex:1;padding:0.45rem 0.6rem;border-radius:8px;" />
+        <button type="button" class="btn btn-sm" id="btnSaveRosterToLibrary">💾 Save Current</button>
+      </div>
+      <div id="clutchTieBreakerBadge" class="clutch-tiebreaker-badge" style="display:none;margin-top:0.65rem;">⚡ Clutch Tie-Breaker Finals</div>
+      <div id="verdictStatsDashboard" class="verdict-stats-dashboard" aria-label="Tournament Stats and Upset Rate">
+        <div class="verdict-stat-cell"><strong>Upsets</strong><span id="statUpsetsVal">0 (0%)</span></div>
+        <div class="verdict-stat-cell"><strong>Avg Seed Diff</strong><span id="statSeedDiffVal">0.0</span></div>
+        <div class="verdict-stat-cell"><strong>Latest Round</strong><span id="statRoundVal">R32</span></div>
+      </div>
+      <div class="quick-edit-seed-bar" id="quickEditSeedBar">
+        <input type="number" id="quickEditSeedNum" min="1" max="32" value="1" style="width:62px;padding:0.35rem;border-radius:6px;" aria-label="Seed number" />
+        <input type="text" id="quickEditSeedName" maxlength="48" placeholder="Quick-edit seed name..." style="flex:1;padding:0.35rem 0.5rem;border-radius:6px;" aria-label="Quick-edit seed name" />
+        <button type="button" class="btn btn-sm" id="btnApplyQuickEditSeed">✏️ Quick-Edit Seed</button>
+      </div>
+      <div id="rosterLibraryList" style="margin-top:0.75rem;"></div>
+    </div>
+  </div>
 </body>
 </html>
