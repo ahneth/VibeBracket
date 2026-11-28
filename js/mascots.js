@@ -1,4 +1,4 @@
-// Version: 3.17.0 | Last Modified: 2026-11-28 10:31 HKT | File: js/mascots.js | App: VibeBracket Arena
+// Version: 3.18.0 | Last Modified: 2026-11-28 22:47 HKT | File: js/mascots.js | App: VibeBracket Arena
 /**
  * File: js/mascots.js
  * Description: Shared NetHustle Cartoon Mascot Cast (Pip-Bolt, Snap-Mochi, Neon-Kitsune, Captain Atlas)
@@ -15,7 +15,7 @@ window.VibeMascots = (function () {
       shortName: 'Pip',
       role: 'Hype Referee & Trail Spark',
       colors: ['#06b6d4', '#facc15'],
-      svg: '<svg viewBox="0 0 120 120" width="44" height="44" aria-hidden="true" class="mascot-svg mascot-pip"><circle cx="60" cy="64" r="36" fill="#06b6d4" stroke="#0f172a" stroke-width="4"/><polygon points="34,36 24,14 48,28" fill="#facc15" stroke="#0f172a" stroke-width="3"/><polygon points="86,36 96,14 72,28" fill="#facc15" stroke="#0f172a" stroke-width="3"/><path d="M58 14 L64 26 L56 26 L62 34" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round"/><rect x="18" y="48" width="12" height="24" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="3"/><rect x="90" y="48" width="12" height="24" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="3"/><circle cx="48" cy="60" r="5" fill="#0f172a"/><circle cx="72" cy="60" r="5" fill="#0f172a"/><path d="M50 74 Q60 82 70 74" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/></svg>'
+      svg: '<svg viewBox="0 0 120 120" width="72" height="72" aria-hidden="true" class="mascot-svg mascot-pip"><circle cx="60" cy="64" r="36" fill="#06b6d4" stroke="#0f172a" stroke-width="4"/><polygon points="34,36 24,14 48,28" fill="#facc15" stroke="#0f172a" stroke-width="3"/><polygon points="86,36 96,14 72,28" fill="#facc15" stroke="#0f172a" stroke-width="3"/><path d="M58 14 L64 26 L56 26 L62 34" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round"/><rect x="18" y="48" width="12" height="24" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="3"/><rect x="90" y="48" width="12" height="24" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="3"/><circle cx="48" cy="60" r="5" fill="#0f172a"/><circle cx="72" cy="60" r="5" fill="#0f172a"/><path d="M50 74 Q60 82 70 74" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/></svg>'
     },
     mochi: {
       id: 'mochi',
@@ -23,7 +23,7 @@ window.VibeMascots = (function () {
       shortName: 'Mochi',
       role: 'Cozy Explorer & Crowd Analyst',
       colors: ['#f8fafc', '#6ee7b7'],
-      svg: '<svg viewBox="0 0 120 120" width="44" height="44" aria-hidden="true" class="mascot-svg mascot-mochi"><ellipse cx="60" cy="68" rx="38" ry="32" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/><path d="M26 44 Q60 20 94 44 Z" fill="#6ee7b7" stroke="#0f172a" stroke-width="3"/><rect x="20" y="40" width="80" height="8" rx="4" fill="#34d399" stroke="#0f172a" stroke-width="3"/><circle cx="46" cy="64" r="4.5" fill="#0f172a"/><circle cx="74" cy="64" r="4.5" fill="#0f172a"/><circle cx="38" cy="72" r="5" fill="#fda4af"/><circle cx="82" cy="72" r="5" fill="#fda4af"/><rect x="49" y="78" width="22" height="15" rx="3" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/><circle cx="60" cy="85.5" r="4" fill="#f8fafc"/></svg>'
+      svg: '<svg viewBox="0 0 120 120" width="72" height="72" aria-hidden="true" class="mascot-svg mascot-mochi"><ellipse cx="60" cy="68" rx="38" ry="32" fill="#f8fafc" stroke="#0f172a" stroke-width="4"/><path d="M26 44 Q60 20 94 44 Z" fill="#6ee7b7" stroke="#0f172a" stroke-width="3"/><rect x="20" y="40" width="80" height="8" rx="4" fill="#34d399" stroke="#0f172a" stroke-width="3"/><circle cx="46" cy="64" r="4.5" fill="#0f172a"/><circle cx="74" cy="64" r="4.5" fill="#0f172a"/><circle cx="38" cy="72" r="5" fill="#fda4af"/><circle cx="82" cy="72" r="5" fill="#fda4af"/><rect x="49" y="78" width="22" height="15" rx="3" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/><circle cx="60" cy="85.5" r="4" fill="#f8fafc"/></svg>'
     },
     kitsune: {
       id: 'kitsune',
@@ -31,7 +31,7 @@ window.VibeMascots = (function () {
       shortName: 'Kitsune',
       role: 'Upset & Secret-Spot Trickster',
       colors: ['#8b5cf6', '#ec4899'],
-      svg: '<svg viewBox="0 0 120 120" width="44" height="44" aria-hidden="true" class="mascot-svg mascot-kitsune"><path d="M88 86 Q112 72 106 48 Q94 64 82 74" fill="#ec4899" stroke="#0f172a" stroke-width="3"/><circle cx="56" cy="64" r="34" fill="#8b5cf6" stroke="#0f172a" stroke-width="4"/><polygon points="32,38 24,14 48,30" fill="#ec4899" stroke="#0f172a" stroke-width="3"/><polygon points="80,38 88,14 64,30" fill="#ec4899" stroke="#0f172a" stroke-width="3"/><polygon points="42,52 46,60 54,60 48,65 50,73 42,68 34,73 36,65 30,60 38,60" fill="#facc15" stroke="#0f172a" stroke-width="2"/><polygon points="70,52 74,60 82,60 76,65 78,73 70,68 62,73 64,65 58,60 66,60" fill="#facc15" stroke="#0f172a" stroke-width="2"/><path d="M48 80 Q56 86 66 78" fill="none" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/></svg>'
+      svg: '<svg viewBox="0 0 120 120" width="72" height="72" aria-hidden="true" class="mascot-svg mascot-kitsune"><path d="M88 86 Q112 72 106 48 Q94 64 82 74" fill="#ec4899" stroke="#0f172a" stroke-width="3"/><circle cx="56" cy="64" r="34" fill="#8b5cf6" stroke="#0f172a" stroke-width="4"/><polygon points="32,38 24,14 48,30" fill="#ec4899" stroke="#0f172a" stroke-width="3"/><polygon points="80,38 88,14 64,30" fill="#ec4899" stroke="#0f172a" stroke-width="3"/><polygon points="42,52 46,60 54,60 48,65 50,73 42,68 34,73 36,65 30,60 38,60" fill="#facc15" stroke="#0f172a" stroke-width="2"/><polygon points="70,52 74,60 82,60 76,65 78,73 70,68 62,73 64,65 58,60 66,60" fill="#facc15" stroke="#0f172a" stroke-width="2"/><path d="M48 80 Q56 86 66 78" fill="none" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round"/></svg>'
     },
     atlas: {
       id: 'atlas',
@@ -39,7 +39,7 @@ window.VibeMascots = (function () {
       shortName: 'Atlas',
       role: 'Chill Pacekeeper & Trophy Keeper',
       colors: ['#0d9488', '#f59e0b'],
-      svg: '<svg viewBox="0 0 120 120" width="44" height="44" aria-hidden="true" class="mascot-svg mascot-atlas"><circle cx="60" cy="66" r="35" fill="#0d9488" stroke="#0f172a" stroke-width="4"/><path d="M30 74 Q60 90 90 74" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/><circle cx="48" cy="58" r="4.5" fill="#0f172a"/><circle cx="72" cy="58" r="4.5" fill="#0f172a"/><path d="M52 68 Q60 74 68 68" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/><circle cx="92" cy="84" r="12" fill="#facc15" stroke="#0f172a" stroke-width="3"/><polygon points="92,76 95,84 92,92 89,84" fill="#ef4444"/></svg>'
+      svg: '<svg viewBox="0 0 120 120" width="72" height="72" aria-hidden="true" class="mascot-svg mascot-atlas"><circle cx="60" cy="66" r="35" fill="#0d9488" stroke="#0f172a" stroke-width="4"/><path d="M30 74 Q60 90 90 74" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/><circle cx="48" cy="58" r="4.5" fill="#0f172a"/><circle cx="72" cy="58" r="4.5" fill="#0f172a"/><path d="M52 68 Q60 74 68 68" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/><circle cx="92" cy="84" r="12" fill="#facc15" stroke="#0f172a" stroke-width="3"/><polygon points="92,76 95,84 92,92 89,84" fill="#ef4444"/></svg>'
     }
   };
 
