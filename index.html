@@ -1,4 +1,4 @@
-<!-- Version: 3.18.0 | Last Modified: 2026-11-28 22:47 HKT | File: index.html | App: VibeBracket Arena -->
+<!-- Version: 3.26.0 | Last Modified: 2026-12-02 22:52 HKT | File: index.html | App: VibeBracket Arena -->
 <!--
   File: index.html
   Description: Main HTML entry point for VibeBracket Arena (by NetHustle Software Labs Ltd.).
@@ -54,7 +54,7 @@
           <summary title="Studio, Streamer &amp; Diagnostic Tools">⚙️ Studio</summary>
           <div class="studio-drawer-menu">
             <button type="button" class="btn btn-sm" id="btnToggleStreamer" title="Toggle Live Streamer HUD &amp; Hotkeys">Streamer: OFF</button>
-            <button type="button" class="btn btn-sm" id="btnToggleDaylightMode" title="Toggle High-Contrast WCAG AAA Daylight Mode">☀️ Daylight: OFF</button><button type="button" class="btn btn-sm" id="btnToggleReducedMotion" title="Toggle Reduced Motion accessibility mode">🎞️ Motion: Full</button><button type="button" class="btn btn-sm" id="btnOpenLogs">Logs</button>
+            <button type="button" class="btn btn-sm" id="btnToggleDaylightMode" title="Toggle High-Contrast WCAG AAA Daylight Mode">☀️ Daylight: OFF</button><button type="button" class="btn btn-sm" id="btnToggleSoundFx" title="Toggle WebAudio Sound FX">🔊 Sound: OFF</button><button type="button" class="btn btn-sm" id="btnTopbarMascotPill" title="Switch Mascot Co-Host">⚡ Pip</button><span id="topbarStatsPill" class="mascot-streak-badge" aria-label="Completed Brackets">🏆 0 Wins</span><button type="button" class="btn btn-sm" id="btnToggleReducedMotion" title="Toggle Reduced Motion accessibility mode">🎞️ Motion: Full</button><button type="button" class="btn btn-sm" id="btnOpenLogs">Logs</button>
           </div>
         </details>
         <button type="button" class="btn btn-primary btn-sm" id="btnOpenPro">Pro</button>
@@ -134,8 +134,27 @@
         </div>
         <div id="matchupStage">
           <div class="round-transition-banner" id="roundTransitionBanner" role="status" aria-live="polite"></div>
-          <div class="mascot-hero-banner" id="mascotHeroBanner" aria-label="Mascot Buddy Stage">
+          <div class="themed-pack-bar" id="themedPackBar" aria-label="Themed Bracket Packs">
+        <button type="button" class="btn btn-sm" id="btnPackFood" data-pack="food">🍜 Food</button>
+        <button type="button" class="btn btn-sm" id="btnPackMovies" data-pack="movies">🎬 Movies</button>
+        <button type="button" class="btn btn-sm" id="btnPackGames" data-pack="games">🎮 Games</button>
+        <button type="button" class="btn btn-sm" id="btnPackMusic" data-pack="music">🎵 Music</button>
+      </div>
+      <div class="vibe-of-day-card" id="vibeOfTheDayCard" aria-label="Vibe of the Day">
+        <span>⚡ <strong>Vibe of the Day:</strong> <span id="vibeOfTheDayTitle">8-Seed Turbo</span></span>
+        <button type="button" class="btn btn-sm btn-primary" id="btnPlayVibeOfTheDay">▶ Play</button>
+      </div>
+      <div class="past-champions-strip" id="pastChampionsStrip" aria-label="Past Champions"><span>🏆 Past Winners:</span></div>
+      <div class="blitz-timer-bar" id="blitzTimerBar" hidden aria-label="10s Blitz Timer"><div class="blitz-timer-fill" id="blitzTimerFill"></div></div>
+      <div class="round-progress-wrap" id="roundProgressWrap" aria-label="Round Progress">
+        <div class="round-progress-track" id="roundProgressTrack"><div class="round-progress-fill" id="roundProgressFill"></div></div>
+        <span id="roundProgressLabel" class="mascot-streak-badge">0/31</span>
+      </div>
+      <div class="mascot-hero-banner" id="mascotHeroBanner" aria-label="Mascot Buddy Stage">
         <div id="mascotArenaCallout" class="mascot-callout" aria-live="polite"></div>
+        <span id="mascotStreakBadge" class="mascot-streak-badge">🔥 1x Streak</span>
+        <span id="crowdCheerMeter" class="mascot-streak-badge" aria-live="polite">📣 Hype: 0%</span>
+        <span id="mascotMoodPill" class="mascot-streak-badge" aria-live="polite">😎 Chill</span>
         <div id="mascotCoHostBar" class="mascot-cohost-bar" aria-label="Mascot Co-Host Selector">
           <button type="button" class="btn btn-sm" id="btnHostPip" data-host="pip" title="Pip-Bolt">⚡ Pip</button>
           <button type="button" class="btn btn-sm" id="btnHostMochi" data-host="mochi" title="Snap-Mochi">📸 Mochi</button>
@@ -152,7 +171,19 @@
         <button type="button" class="btn btn-sm" id="btnUndoLastPick" title="Undo Last Pick (Z)">↩️ Undo</button>
         <button type="button" class="btn btn-sm btn-primary" id="btnSurpriseArena" title="Random 32-Seed Bracket">🎲 Surprise</button>
         <button type="button" class="btn btn-sm btn-primary" id="btnDailyBracket" title="Daily Featured Bracket">📅 Daily <span id="dailyStreakBadge">1🔥</span></button>
+        <button type="button" class="btn btn-sm" id="btnToggleBracketSizeMode" title="Switch Quick 8 or Classic 32">⚡ Quick 8</button>
+        <button type="button" class="btn btn-sm" id="btnToggleBlitzTimer" title="10s Speed Duel Timer">⏱️ 10s Blitz</button>
+        <button type="button" class="btn btn-sm" id="btnQuickSwapShuffle" title="Quick-Swap Seed Shuffle">🔀 Shuffle</button>
+        <button type="button" class="btn btn-sm" id="btnChallengeShareLink" title="Copy Custom Duel Link">🔗 Challenge</button>
         <button type="button" class="btn btn-sm" id="btnMoreControlsDrawer" aria-expanded="false" aria-controls="moreControlsDrawer" title="More Arena Tools">⚙️ More</button>
+      </div>
+      <div class="duel-sticker-bar" id="duelReactionStickerBar" aria-label="Duel Reaction Stickers">
+        <button type="button" class="btn btn-sm" id="btnStickerFire" data-sticker="upset" title="Fire Reaction">🔥</button>
+        <button type="button" class="btn btn-sm" id="btnStickerMindBlown" data-sticker="streak" title="Mind Blown Reaction">🤯</button>
+        <button type="button" class="btn btn-sm" id="btnStickerCrown" data-sticker="champion" title="Crown Reaction">👑</button>
+        <button type="button" class="btn btn-sm" id="btnMascotTiebreakerFlip" title="Mascot Tiebreaker Coin Flip">🪙 Flip</button>
+        <button type="button" class="btn btn-sm" id="btnAutoPickDuel" title="Crypto-Safe 1-Tap Auto-Pick">🎲 Auto-Pick</button>
+        <span id="nextDuelPreviewPill" class="mascot-streak-badge" aria-live="polite">👀 Next: Loading</span>
       </div>
       <div class="more-controls-drawer" id="moreControlsDrawer" hidden aria-label="More Arena Controls">
         <button type="button" class="btn btn-sm" id="btnToggleBlindSeeds" title="Hide Seed Numbers">🕵️ Blind Seeds</button>
@@ -577,6 +608,7 @@
   <script src="js/photoStore.js"></script>
   <script src="js/packSanitizer.js"></script>
   <script src="js/visuals.js"></script>
+  <script src="js/soundFx.js"></script>
   <script src="js/mascots.js"></script>
   <script src="js/state.js"></script>
   <script src="js/genai.js"></script>
@@ -595,6 +627,12 @@
         <button type="button" class="btn btn-sm" id="btnSaveRosterToLibrary">💾 Save Current</button>
       </div>
       <div id="clutchTieBreakerBadge" class="clutch-tiebreaker-badge" style="display:none;margin-top:0.65rem;">⚡ Clutch Tie-Breaker Finals</div>
+      <div id="verdictMascotPodium" class="verdict-mascot-podium" aria-label="Verdict Mascot Podium">
+        <div id="verdictMascotHost" class="mascot-callout" aria-live="polite"></div>
+        <button type="button" class="btn btn-sm btn-primary" id="btnVerdictQuickShare">📤 Share Verdict</button>
+        <button type="button" class="btn btn-sm" id="btnVerdictRematch">🔄 Rematch</button>
+        <span id="verdictCardExportPreview" class="mascot-streak-badge" aria-live="polite">🏆 Ready</span>
+      </div>
       <div id="verdictStatsDashboard" class="verdict-stats-dashboard" aria-label="Tournament Stats and Upset Rate">
         <div class="verdict-stat-cell"><strong>Upsets</strong><span id="statUpsetsVal">0 (0%)</span></div>
         <div class="verdict-stat-cell"><strong>Avg Seed Diff</strong><span id="statSeedDiffVal">0.0</span></div>
