@@ -1,4 +1,4 @@
-// Version: 3.18.0 | Last Modified: 2026-11-28 22:47 HKT | File: js/packSanitizer.js | App: VibeBracket Arena
+// Version: 3.26.0 | Last Modified: 2026-12-02 22:52 HKT | File: js/packSanitizer.js | App: VibeBracket Arena
 /**
  * File: js/packSanitizer.js
  * Description: UTF-8 safe URL-hash codec (#b=/#bracket= and #challenge=), 31-bit taste compatibility comparator, power-of-two tournament schema validator, and CSV/JSON pack import/export engine.

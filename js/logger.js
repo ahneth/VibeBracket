@@ -1,4 +1,4 @@
-// Version: 3.18.0 | Last Modified: 2026-11-28 22:47 HKT | File: js/logger.js | App: VibeBracket Arena
+// Version: 3.26.0 | Last Modified: 2026-12-02 22:52 HKT | File: js/logger.js | App: VibeBracket Arena
 /**
  * File: js/logger.js
  * Description: Deterministic in-app diagnostic ring-buffer logger and Web Audio SFX synthesizer.

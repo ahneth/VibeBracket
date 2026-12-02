@@ -1,4 +1,4 @@
-// Version: 3.18.0 | Last Modified: 2026-11-28 22:47 HKT | File: js/app.js | App: VibeBracket Arena
+// Version: 3.26.0 | Last Modified: 2026-12-02 22:52 HKT | File: js/app.js | App: VibeBracket Arena
 /**
  * File: js/app.js
  * Description: Main UI controller, 32-seed real-time image lookup wiring, Bracket Tree renderer, Auto-Populated & Drag-and-Drop Tier List controller, GenAI Co-Star Poster Studio, Streamer HUD, JSON/CSV pack portability, and modal/toast orchestration.
@@ -2910,6 +2910,297 @@
           btnMore.setAttribute('aria-expanded', 'false');
           btnMore.textContent = '⚙️ More';
         }
+      });
+    }
+  })();
+
+
+  // v3.19.0 POD2A-2901..2903 UI Wiring
+  (function wireV3190Controls() {
+    const btnSize = document.getElementById('btnToggleBracketSizeMode');
+    const mascotBox = document.getElementById('mascotArenaCallout');
+    if (btnSize) {
+      btnSize.addEventListener('click', () => {
+        if (!window.VibeState || typeof window.VibeState.toggleBracketSizeMode !== 'function') return;
+        const res = window.VibeState.toggleBracketSizeMode();
+        btnSize.textContent = res.bracketSizeMode === 'quick8' ? '🏆 Classic 32' : '⚡ Quick 8';
+        if (mascotBox && window.VibeMascots && typeof window.VibeMascots.reactToDuelEvent === 'function') {
+          window.VibeMascots.reactToDuelEvent(mascotBox, window.VibeState.data.mascotCoHost || 'pip', 'streak');
+        }
+      });
+    }
+    const podiumHost = document.getElementById('verdictMascotHost');
+    if (podiumHost && window.VibeMascots && typeof window.VibeMascots.reactToDuelEvent === 'function') {
+      const hostId = (window.VibeState && window.VibeState.data && window.VibeState.data.mascotCoHost) || 'atlas';
+      window.VibeMascots.reactToDuelEvent(podiumHost, hostId, 'champion');
+    }
+    const btnShare = document.getElementById('btnVerdictQuickShare');
+    if (btnShare) {
+      btnShare.addEventListener('click', () => {
+        const copyBtn = document.getElementById('btnCopyBracketSummary');
+        if (copyBtn) copyBtn.click();
+      });
+    }
+  })();
+
+
+  // v3.20.0 POD2A-3001..3003 UI Wiring
+  (function wireV3200Controls() {
+    const btnSound = document.getElementById('btnToggleSoundFx');
+    if (btnSound) {
+      btnSound.addEventListener('click', () => {
+        if (!window.VibeSoundFx || typeof window.VibeSoundFx.toggleSound !== 'function') return;
+        const res = window.VibeSoundFx.toggleSound();
+        btnSound.textContent = res.enabled ? '🔊 Sound: ON' : '🔊 Sound: OFF';
+        if (res.enabled) window.VibeSoundFx.playFx('pop');
+      });
+    }
+    const votdTitle = document.getElementById('vibeOfTheDayTitle');
+    if (votdTitle && window.VibeState && typeof window.VibeState.getVibeOfTheDayCard === 'function') {
+      const card = window.VibeState.getVibeOfTheDayCard();
+      if (card.ok) votdTitle.textContent = card.title;
+    }
+    const btnPlayVotd = document.getElementById('btnPlayVibeOfTheDay');
+    if (btnPlayVotd) {
+      btnPlayVotd.addEventListener('click', () => {
+        if (!window.VibeState || typeof window.VibeState.launchVibeOfTheDay !== 'function') return;
+        window.VibeState.launchVibeOfTheDay();
+        if (window.VibeSoundFx) window.VibeSoundFx.playFx('pop');
+      });
+    }
+    const btnPill = document.getElementById('btnTopbarMascotPill');
+    const mascotBox = document.getElementById('mascotArenaCallout');
+    const order = ['pip', 'mochi', 'kitsune', 'atlas'];
+    const labels = { pip: '⚡ Pip', mochi: '📸 Mochi', kitsune: '🦊 Kitsune', atlas: '🐢 Atlas' };
+    if (btnPill) {
+      btnPill.addEventListener('click', () => {
+        const cur = (window.VibeState && window.VibeState.data && window.VibeState.data.mascotCoHost) || 'pip';
+        const next = order[(order.indexOf(cur) + 1) % order.length];
+        if (window.VibeState && typeof window.VibeState.setMascotCoHost === 'function') {
+          window.VibeState.setMascotCoHost(next);
+        }
+        btnPill.textContent = labels[next] || '⚡ Pip';
+        if (mascotBox && window.VibeMascots) {
+          window.VibeMascots.renderMascotCallout(mascotBox, next, 'Co-host ready!', 'happy');
+        }
+        if (window.VibeSoundFx) window.VibeSoundFx.playFx('pop');
+      });
+    }
+  })();
+
+
+  // v3.21.0 POD2A-3101..3103 UI Wiring
+  (function wireV3210Controls() {
+    const stripEl = document.getElementById('pastChampionsStrip');
+    const icons = { pip: '⚡', mochi: '📸', kitsune: '🦊', atlas: '🐢' };
+    const renderStrip = () => {
+      if (!stripEl || !window.VibeState || typeof window.VibeState.getPastChampions !== 'function') return;
+      stripEl.textContent = '';
+      const lbl = document.createElement('span');
+      lbl.textContent = '🏆 Past Winners:';
+      stripEl.appendChild(lbl);
+      const list = window.VibeState.getPastChampions();
+      if (!list.length) {
+        const empty = document.createElement('span');
+        empty.textContent = 'None yet';
+        stripEl.appendChild(empty);
+        return;
+      }
+      list.forEach((it) => {
+        const chip = document.createElement('span');
+        chip.className = 'past-champ-chip';
+        chip.textContent = `${icons[it.mascotId] || '🏆'} ${it.shortTitle || it.name}`;
+        stripEl.appendChild(chip);
+      });
+    };
+    renderStrip();
+    const btnRematch = document.getElementById('btnVerdictRematch');
+    if (btnRematch) {
+      btnRematch.addEventListener('click', () => {
+        if (window.VibeState && typeof window.VibeState.instantRematch === 'function') {
+          window.VibeState.instantRematch();
+        }
+        if (window.VibeSoundFx) window.VibeSoundFx.playFx('pop');
+      });
+    }
+    const streakEl = document.getElementById('mascotStreakBadge');
+    if (streakEl && window.VibeState && window.VibeState.data) {
+      const n = Number(window.VibeState.data.mascotStreakCount) || 1;
+      streakEl.textContent = `🔥 ${n}x Streak`;
+    }
+  })();
+
+
+  // v3.22.0 POD2A-3201..3203 UI Wiring
+  (function wireV3220Controls() {
+    const btnChallenge = document.getElementById('btnChallengeShareLink');
+    if (btnChallenge) {
+      btnChallenge.addEventListener('click', async () => {
+        if (!window.VibeState || typeof window.VibeState.buildCustomDuelShareUrl !== 'function') return;
+        const res = window.VibeState.buildCustomDuelShareUrl();
+        if (res.ok && navigator.clipboard && navigator.clipboard.writeText) {
+          try { await navigator.clipboard.writeText(res.url); } catch (e) {}
+        }
+        btnChallenge.textContent = '✅ Link Copied';
+        setTimeout(() => { btnChallenge.textContent = '🔗 Challenge'; }, 1600);
+      });
+    }
+    const btnShuffle = document.getElementById('btnQuickSwapShuffle');
+    const mascotBox = document.getElementById('mascotArenaCallout');
+    if (btnShuffle) {
+      btnShuffle.addEventListener('click', () => {
+        if (!window.VibeState || typeof window.VibeState.quickSwapShuffleSeeds !== 'function') return;
+        window.VibeState.quickSwapShuffleSeeds();
+        if (mascotBox && window.VibeMascots) {
+          window.VibeMascots.reactToDuelEvent(mascotBox, (window.VibeState.data && window.VibeState.data.mascotCoHost) || 'pip', 'streak');
+        }
+        if (window.VibeSoundFx) window.VibeSoundFx.playFx('pop');
+      });
+    }
+    const previewEl = document.getElementById('verdictCardExportPreview');
+    if (previewEl && window.VibeState && typeof window.VibeState.buildVerdictMascotCardSummary === 'function') {
+      previewEl.textContent = window.VibeState.buildVerdictMascotCardSummary();
+    }
+  })();
+
+
+  // v3.23.0 POD2A-3301..3303 UI Wiring
+  (function wireV3230Controls() {
+    const mascotBox = document.getElementById('mascotArenaCallout');
+    ['btnStickerFire', 'btnStickerMindBlown', 'btnStickerCrown'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const evt = btn.getAttribute('data-sticker') || 'pick';
+        if (mascotBox && window.VibeMascots && typeof window.VibeMascots.reactToDuelEvent === 'function') {
+          const host = (window.VibeState && window.VibeState.data && window.VibeState.data.mascotCoHost) || 'pip';
+          window.VibeMascots.reactToDuelEvent(mascotBox, host, evt);
+        }
+        if (window.VibeSoundFx) window.VibeSoundFx.playFx('pop');
+      });
+    });
+    const fillEl = document.getElementById('roundProgressFill');
+    const lblEl = document.getElementById('roundProgressLabel');
+    if (window.VibeState && typeof window.VibeState.getRoundProgressMetric === 'function') {
+      const m = window.VibeState.getRoundProgressMetric();
+      if (fillEl) fillEl.style.width = `${m.pct}%`;
+      if (lblEl) lblEl.textContent = m.label;
+    }
+    const podium = document.getElementById('verdictMascotPodium');
+    if (podium && window.VibeMascots && typeof window.VibeMascots.triggerVerdictConfetti === 'function') {
+      window.VibeMascots.triggerVerdictConfetti(podium);
+    }
+  })();
+
+
+  // v3.24.0 POD2A-3401..3403 UI Wiring
+  (function wireV3240Controls() {
+    const mascotBox = document.getElementById('mascotArenaCallout');
+    ['btnPackFood', 'btnPackMovies', 'btnPackGames', 'btnPackMusic'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        if (!window.VibeState || typeof window.VibeState.launchThemedPack !== 'function') return;
+        const cat = btn.getAttribute('data-pack') || 'food';
+        window.VibeState.launchThemedPack(cat);
+        if (mascotBox && window.VibeMascots) {
+          window.VibeMascots.reactToDuelEvent(mascotBox, (window.VibeState.data && window.VibeState.data.mascotCoHost) || 'pip', 'pick');
+        }
+        if (window.VibeSoundFx) window.VibeSoundFx.playFx('pop');
+      });
+    });
+    const statsPill = document.getElementById('topbarStatsPill');
+    if (statsPill && window.VibeState && typeof window.VibeState.getCompletedWinsCount === 'function') {
+      statsPill.textContent = window.VibeState.getCompletedWinsCount().label;
+    }
+    const btnFlip = document.getElementById('btnMascotTiebreakerFlip');
+    if (btnFlip) {
+      btnFlip.addEventListener('click', () => {
+        if (!window.VibeState || typeof window.VibeState.flipMascotTiebreakerCoin !== 'function') return;
+        const res = window.VibeState.flipMascotTiebreakerCoin();
+        if (mascotBox && window.VibeMascots) {
+          window.VibeMascots.renderMascotCallout(mascotBox, (window.VibeState.data && window.VibeState.data.mascotCoHost) || 'pip', res.label, 'hyped');
+        }
+        if (window.VibeSoundFx) window.VibeSoundFx.playFx('upset');
+      });
+    }
+  })();
+
+
+  // v3.25.0 POD2A-3501..3503 UI Wiring
+  (function wireV3250Controls() {
+    const btnBlitz = document.getElementById('btnToggleBlitzTimer');
+    const blitzBar = document.getElementById('blitzTimerBar');
+    const blitzFill = document.getElementById('blitzTimerFill');
+    let blitzInterval = null;
+    if (btnBlitz) {
+      btnBlitz.addEventListener('click', () => {
+        if (!window.VibeState || typeof window.VibeState.toggleBlitzTimer !== 'function') return;
+        const res = window.VibeState.toggleBlitzTimer();
+        btnBlitz.textContent = res.label;
+        if (blitzBar) {
+          if (res.enabled) blitzBar.removeAttribute('hidden');
+          else blitzBar.setAttribute('hidden', '');
+        }
+        if (blitzInterval) { clearInterval(blitzInterval); blitzInterval = null; }
+        if (res.enabled && blitzFill) {
+          let left = 10;
+          blitzFill.style.width = '100%';
+          blitzInterval = setInterval(() => {
+            left = left > 1 ? left - 1 : 10;
+            blitzFill.style.width = `${left * 10}%`;
+          }, 1000);
+        }
+      });
+    }
+    const hypeEl = document.getElementById('crowdCheerMeter');
+    const mascotBox = document.getElementById('mascotArenaCallout');
+    ['btnStickerFire', 'btnStickerMindBlown', 'btnStickerCrown'].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        if (!window.VibeState || typeof window.VibeState.bumpCrowdHype !== 'function') return;
+        const h = window.VibeState.bumpCrowdHype(id === 'btnStickerFire');
+        if (hypeEl) hypeEl.textContent = h.label;
+        if (mascotBox && window.VibeMascots && h.hypePct >= 80) {
+          window.VibeMascots.renderMascotCallout(mascotBox, (window.VibeState.data && window.VibeState.data.mascotCoHost) || 'pip', h.cheerQuip, 'hyped');
+        }
+      });
+    });
+    const btnUndo = document.getElementById('btnUndoLastPick');
+    if (btnUndo) {
+      btnUndo.addEventListener('click', () => {
+        if (window.VibeState && typeof window.VibeState.undoLastDuelSafely === 'function') {
+          window.VibeState.undoLastDuelSafely();
+        }
+        if (window.VibeSoundFx) window.VibeSoundFx.playFx('pop');
+      });
+    }
+  })();
+
+
+  // v3.26.0 POD2A-3601..3603 UI Wiring
+  (function wireV3260Controls() {
+    const previewEl = document.getElementById('nextDuelPreviewPill');
+    if (previewEl && window.VibeState && typeof window.VibeState.getNextDuelPreview === 'function') {
+      previewEl.textContent = window.VibeState.getNextDuelPreview().label;
+    }
+    const moodPill = document.getElementById('mascotMoodPill');
+    const mascotBox = document.getElementById('mascotArenaCallout');
+    const btnAutoPick = document.getElementById('btnAutoPickDuel');
+    if (btnAutoPick) {
+      btnAutoPick.addEventListener('click', () => {
+        if (!window.VibeState || typeof window.VibeState.autoPickCurrentDuel !== 'function') return;
+        const pick = window.VibeState.autoPickCurrentDuel();
+        const host = (window.VibeState.data && window.VibeState.data.mascotCoHost) || 'pip';
+        if (mascotBox && window.VibeMascots && typeof window.VibeMascots.setMoodExpression === 'function') {
+          const m = window.VibeMascots.setMoodExpression(mascotBox, host, 'hyped');
+          if (moodPill) moodPill.textContent = m.label;
+        }
+        if (previewEl && typeof window.VibeState.getNextDuelPreview === 'function') {
+          previewEl.textContent = window.VibeState.getNextDuelPreview().label;
+        }
+        if (window.VibeSoundFx) window.VibeSoundFx.playFx('pop');
       });
     }
   })();

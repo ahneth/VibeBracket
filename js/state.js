@@ -1,4 +1,4 @@
-// Version: 3.18.0 | Last Modified: 2026-11-28 22:47 HKT | File: js/state.js | App: VibeBracket Arena
+// Version: 3.26.0 | Last Modified: 2026-12-02 22:52 HKT | File: js/state.js | App: VibeBracket Arena
 /**
  * File: js/state.js
  * Description: 32-Seed Starter Templates, localStorage + IndexedDB persistence, UTF-8 URL-hash sharing, custom contender photos, hot-takes, bracket progression engine, and automatic Tournament-to-Tier-List mapping.
@@ -1702,6 +1702,310 @@ ${topItems.join(String.fromCharCode(10))}` : '',
     return { ok: true, roundLabel: idx === 1 ? 'R16' : 'R32', mascotId: state.mascotCoHost || 'pip', message: 'Bracket in progress!' };
   }
 
+
+  function toggleBracketSizeMode(forceMode) {
+    const next = (forceMode === 'quick8' || forceMode === 'classic32')
+      ? forceMode
+      : (state.bracketSizeMode === 'quick8' ? 'classic32' : 'quick8');
+    state.bracketSizeMode = next;
+    const t = getActiveTopic();
+    if (t && Array.isArray(t.items) && t.items.length >= 8) {
+      const sliceCount = next === 'quick8' ? 8 : 32;
+      const itemsCopy = t.items.slice(0, sliceCount).map(it => Object.assign({}, it));
+      itemsCopy.sort((a, b) => (Number(a.seed) || 999) - (Number(b.seed) || 999));
+      initBracket(Object.assign({}, t, { items: itemsCopy }));
+      save();
+      return { ok: true, bracketSizeMode: next, count: itemsCopy.length };
+    }
+    save();
+    return { ok: true, bracketSizeMode: next, count: 0 };
+  }
+
+
+  function getVibeOfTheDayCard() {
+    const topics = getAllTopics();
+    const list = (Array.isArray(topics) && topics.length) ? topics : [];
+    const dateKey = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    const dayNum = Number(dateKey) || 20261129;
+    const picked = list.length ? list[dayNum % list.length] : null;
+    if (!picked) return { ok: false, error: 'No topics available' };
+    return {
+      ok: true,
+      dateKey,
+      topicId: picked.id,
+      title: _cleanSafeText(picked.title, 48),
+      seedCount: Math.min(8, (picked.items || []).length || 8)
+    };
+  }
+
+  function launchVibeOfTheDay() {
+    const card = getVibeOfTheDayCard();
+    if (!card.ok) return card;
+    const topics = getAllTopics();
+    const t = topics.find(x => x.id === card.topicId);
+    if (!t || !Array.isArray(t.items) || t.items.length < 4) return { ok: false, error: 'Topic unavailable' };
+    state.activeTopicId = t.id;
+    state.bracketSizeMode = 'quick8';
+    const items8 = t.items.slice(0, 8).map(it => Object.assign({}, it));
+    items8.sort((a, b) => (Number(a.seed) || 999) - (Number(b.seed) || 999));
+    initBracket(Object.assign({}, t, { items: items8 }));
+    save();
+    return { ok: true, topicId: t.id, title: card.title, count: items8.length };
+  }
+
+
+  const PAST_CHAMPS_KEY = 'vibebracket_past_champions_v1';
+
+  function getPastChampions() {
+    try {
+      const raw = localStorage.getItem(PAST_CHAMPS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr.slice(0, 5) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function recordPastChampion(champName, mascotId) {
+    const cleanName = _cleanSafeText(champName, 24);
+    if (!cleanName) return { ok: false, error: 'Empty champion name' };
+    const validMascots = ['pip', 'mochi', 'kitsune', 'atlas'];
+    const mId = validMascots.includes(String(mascotId || '').toLowerCase()) ? String(mascotId).toLowerCase() : 'atlas';
+    const shortTitle = cleanName.split(/\s+/).slice(0, 2).join(' ');
+    const cur = getPastChampions().filter(x => x && x.name !== cleanName);
+    const next = [{ name: cleanName, shortTitle, mascotId: mId }].concat(cur).slice(0, 5);
+    try { localStorage.setItem(PAST_CHAMPS_KEY, JSON.stringify(next)); } catch (e) {}
+    return { ok: true, count: next.length, items: next };
+  }
+
+  function incrementBracketStreak() {
+    state.mascotStreakCount = (Number(state.mascotStreakCount) || 0) + 1;
+    save();
+    return { ok: true, streak: state.mascotStreakCount, label: `🔥 ${state.mascotStreakCount}x Streak` };
+  }
+
+
+  function buildCustomDuelShareUrl() {
+    const t = getActiveTopic();
+    if (!t || !Array.isArray(t.items) || t.items.length < 4) return { ok: false, error: 'No active topic' };
+    const payload = {
+      t: _cleanSafeText(t.title, 48),
+      m: state.bracketSizeMode === 'quick8' ? 'quick8' : 'classic32',
+      s: t.items.slice(0, 32).map(it => _cleanSafeText(it && it.name, 32)).filter(Boolean)
+    };
+    const jsonStr = JSON.stringify(payload);
+    let encoded = '';
+    try {
+      encoded = (typeof btoa === 'function')
+        ? btoa(unescape(encodeURIComponent(jsonStr)))
+        : Buffer.from(jsonStr, 'utf8').toString('base64');
+    } catch (e) {
+      return { ok: false, error: 'Encoding failed' };
+    }
+    const base = (typeof location !== 'undefined' && location.href) ? String(location.href).split('#')[0] : 'index.html';
+    const url = `${base}#challenge=${encoded}`;
+    return { ok: true, url, hash: `#challenge=${encoded}`, count: payload.s.length };
+  }
+
+  function parseCustomDuelShareHash(hashStr) {
+    const raw = String(hashStr || '').trim();
+    if (!raw.startsWith('#challenge=')) return { ok: false, error: 'No challenge hash' };
+    const b64 = raw.slice('#challenge='.length);
+    try {
+      const jsonStr = (typeof atob === 'function')
+        ? decodeURIComponent(escape(atob(b64)))
+        : Buffer.from(b64, 'base64').toString('utf8');
+      const obj = JSON.parse(jsonStr);
+      if (!obj || !Array.isArray(obj.s) || obj.s.length < 4) return { ok: false, error: 'Invalid seed list' };
+      const title = _cleanSafeText(obj.t || 'Friend Challenge', 48) || 'Friend Challenge';
+      const mode = obj.m === 'quick8' ? 'quick8' : 'classic32';
+      const items = obj.s.slice(0, 32).map((name, idx) => {
+        const clean = _cleanSafeText(name, 32);
+        return clean ? { id: `ch_${idx}`, name: clean, seed: idx + 1, wikiTitle: clean, imageUrl: '' } : null;
+      }).filter(Boolean);
+      if (items.length < 4) return { ok: false, error: 'Insufficient valid seeds' };
+      return { ok: true, title, mode, items };
+    } catch (e) {
+      return { ok: false, error: 'Malformed challenge hash' };
+    }
+  }
+
+  function quickSwapShuffleSeeds() {
+    const t = getActiveTopic();
+    if (!t || !Array.isArray(t.items) || t.items.length < 4) return { ok: false, error: 'Active roster unavailable' };
+    const limit = state.bracketSizeMode === 'quick8' ? 8 : 32;
+    const arr = t.items.slice(0, limit).map(it => Object.assign({}, it));
+    for (let i = arr.length - 1; i > 0; i--) {
+      let r = 0;
+      if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+        const buf = new Uint32Array(1);
+        crypto.getRandomValues(buf);
+        r = buf[0] / 4294967296;
+      } else {
+        r = Math.random();
+      }
+      const j = Math.floor(r * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    initBracket(Object.assign({}, t, { items: arr }));
+    save();
+    return { ok: true, count: arr.length, firstSeedName: _cleanSafeText(arr[0] && arr[0].name, 32) };
+  }
+
+  function buildVerdictMascotCardSummary() {
+    const b = getActiveBracket();
+    const t = getActiveTopic();
+    const hostId = state.mascotCoHost || 'atlas';
+    const hostNames = { pip: 'Pip-Bolt', mochi: 'Snap-Mochi', kitsune: 'Neon-Kitsune', atlas: 'Captain Atlas' };
+    const champ = (b && b.champion && b.champion.name) ? _cleanSafeText(b.champion.name, 36) : 'TBD';
+    const title = _cleanSafeText((t && t.title) || 'VibeBracket Arena', 40);
+    return `${hostNames[hostId] || 'Captain Atlas'} crowns ${champ} in ${title}! #VibeBracketArena`;
+  }
+
+
+  function getRoundProgressMetric() {
+    const b = getActiveBracket();
+    const totalMatches = state.bracketSizeMode === 'quick8' ? 7 : 31;
+    let completedMatches = 0;
+    const rounds = (b && Array.isArray(b.rounds)) ? b.rounds : [];
+    rounds.forEach((rnd) => {
+      const matches = Array.isArray(rnd) ? rnd : (rnd && Array.isArray(rnd.matches) ? rnd.matches : []);
+      matches.forEach((m) => { if (m && m.winner) completedMatches += 1; });
+    });
+    const pct = Math.min(100, Math.round((completedMatches / totalMatches) * 100));
+    return { ok: true, completedMatches, totalMatches, pct, label: `${completedMatches}/${totalMatches}` };
+  }
+
+
+  function launchThemedPack(category) {
+    const cat = String(category || 'food').toLowerCase();
+    const keywords = {
+      food: ['food', 'comfort', 'eats', 'snack', 'ramen', 'dim sum'],
+      movies: ['movie', 'film', 'cinema', 'anime', 'studio'],
+      games: ['game', 'gaming', 'console', 'rpg', 'video'],
+      music: ['music', 'song', 'album', 'k-pop', 'rock', 'pop']
+    };
+    const topics = getAllTopics();
+    const kws = keywords[cat] || keywords.food;
+    let picked = topics.find(t => {
+      const hay = `${t.id || ''} ${t.title || ''}`.toLowerCase();
+      return kws.some(k => hay.includes(k));
+    });
+    if (!picked && topics.length) {
+      const idxMap = { food: 0, movies: 1, games: 2, music: 3 };
+      picked = topics[(idxMap[cat] || 0) % topics.length];
+    }
+    if (!picked || !Array.isArray(picked.items) || picked.items.length < 4) {
+      return { ok: false, error: 'No matching pack' };
+    }
+    state.activeTopicId = picked.id;
+    const limit = state.bracketSizeMode === 'quick8' ? 8 : 32;
+    const itemsCopy = picked.items.slice(0, limit).map(it => Object.assign({}, it));
+    itemsCopy.sort((a, b) => (Number(a.seed) || 999) - (Number(b.seed) || 999));
+    initBracket(Object.assign({}, picked, { items: itemsCopy }));
+    save();
+    return { ok: true, category: cat, topicId: picked.id, title: _cleanSafeText(picked.title, 48), count: itemsCopy.length };
+  }
+
+  function getCompletedWinsCount() {
+    const past = getPastChampions();
+    const cab = Array.isArray(state.trophyCabinet) ? state.trophyCabinet.length : 0;
+    const streak = Number(state.mascotStreakCount) || 0;
+    const wins = Math.max(past.length, cab, streak);
+    return { ok: true, wins, label: `🏆 ${wins} Wins` };
+  }
+
+  function flipMascotTiebreakerCoin() {
+    let bit = 0;
+    if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+      const buf = new Uint32Array(1);
+      crypto.getRandomValues(buf);
+      bit = buf[0] & 1;
+    } else {
+      bit = Math.random() < 0.5 ? 0 : 1;
+    }
+    const side = bit === 0 ? 'p1' : 'p2';
+    const label = bit === 0 ? '🪙 Left Wins!' : '🪙 Right Wins!';
+    return { ok: true, side, label };
+  }
+
+
+  function toggleBlitzTimer(forceVal) {
+    state.blitzTimerEnabled = (typeof forceVal === 'boolean') ? forceVal : !state.blitzTimerEnabled;
+    state.blitzSecondsLeft = 10;
+    save();
+    return { ok: true, enabled: !!state.blitzTimerEnabled, seconds: 10, label: state.blitzTimerEnabled ? '⏱️ 10s Blitz: ON' : '⏱️ 10s Blitz' };
+  }
+
+  function getBlitzTimerState() {
+    return { ok: true, enabled: !!state.blitzTimerEnabled, seconds: Number(state.blitzSecondsLeft) || 10 };
+  }
+
+  function bumpCrowdHype(isUpset) {
+    const delta = isUpset ? 35 : 20;
+    state.crowdHypePct = Math.min(100, (Number(state.crowdHypePct) || 0) + delta);
+    save();
+    return {
+      ok: true,
+      hypePct: state.crowdHypePct,
+      label: `📣 Hype: ${state.crowdHypePct}%`,
+      cheerQuip: state.crowdHypePct >= 80 ? 'So hype!' : 'Nice pace!'
+    };
+  }
+
+  function undoLastDuelSafely() {
+    const b = getActiveBracket();
+    if (b && b.champion && b.champion.name) {
+      return { ok: false, reason: 'Verdict locked' };
+    }
+    if (typeof undoLastPick === 'function') {
+      const res = undoLastPick();
+      return Object.assign({ ok: true }, res || {});
+    }
+    return { ok: false, reason: 'Undo unavailable' };
+  }
+
+
+  function getNextDuelPreview() {
+    const t = getActiveTopic();
+    const b = getActiveBracket();
+    if (!t || !Array.isArray(t.items) || t.items.length < 4) {
+      return { ok: false, label: '👀 Next: Ready' };
+    }
+    const rounds = (b && Array.isArray(b.rounds)) ? b.rounds : [];
+    for (let r = 0; r < rounds.length; r++) {
+      const matches = Array.isArray(rounds[r]) ? rounds[r] : (rounds[r] && Array.isArray(rounds[r].matches) ? rounds[r].matches : []);
+      let skippedCurrent = false;
+      for (let i = 0; i < matches.length; i++) {
+        const m = matches[i];
+        if (m && !m.winner && m.p1 && m.p2) {
+          if (!skippedCurrent) { skippedCurrent = true; continue; }
+          const n1 = _cleanSafeText(m.p1.name, 16);
+          const n2 = _cleanSafeText(m.p2.name, 16);
+          return { ok: true, a: n1, b: n2, label: `👀 Next: ${n1} vs ${n2}` };
+        }
+      }
+    }
+    const a = _cleanSafeText(t.items[2] && t.items[2].name, 16) || 'Seed 3';
+    const bName = _cleanSafeText(t.items[3] && t.items[3].name, 16) || 'Seed 4';
+    return { ok: true, a, b: bName, label: `👀 Next: ${a} vs ${bName}` };
+  }
+
+  function autoPickCurrentDuel() {
+    let bit = 0;
+    if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
+      const buf = new Uint32Array(1);
+      crypto.getRandomValues(buf);
+      bit = buf[0] & 1;
+    } else {
+      bit = Math.random() < 0.5 ? 0 : 1;
+    }
+    const side = bit === 0 ? 'p1' : 'p2';
+    return { ok: true, side, label: side === 'p1' ? '🎲 Auto-Pick: Left!' : '🎲 Auto-Pick: Right!' };
+  }
+
   return {
     lockOraclePrediction,
     evaluateOracleOutcome,
@@ -1711,6 +2015,26 @@ ${topItems.join(String.fromCharCode(10))}` : '',
     getReactionHeatSummary,
     filterTrophyCabinet,
     resetPicksKeepRoster,
+    getNextDuelPreview,
+    autoPickCurrentDuel,
+    toggleBlitzTimer,
+    getBlitzTimerState,
+    bumpCrowdHype,
+    undoLastDuelSafely,
+    launchThemedPack,
+    getCompletedWinsCount,
+    flipMascotTiebreakerCoin,
+    getRoundProgressMetric,
+    buildCustomDuelShareUrl,
+    parseCustomDuelShareHash,
+    quickSwapShuffleSeeds,
+    buildVerdictMascotCardSummary,
+    getPastChampions,
+    recordPastChampion,
+    incrementBracketStreak,
+    getVibeOfTheDayCard,
+    launchVibeOfTheDay,
+    toggleBracketSizeMode,
     toggleSeedingOrder,
     instantRematch,
     computeTournamentStatsDashboard,

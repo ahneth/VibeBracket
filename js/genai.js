@@ -1,4 +1,4 @@
-// Version: 3.18.0 | Last Modified: 2026-11-28 22:47 HKT | File: js/genai.js | App: VibeBracket Arena
+// Version: 3.26.0 | Last Modified: 2026-12-02 22:52 HKT | File: js/genai.js | App: VibeBracket Arena
 /**
  * File: js/genai.js
  * Description: 32-Seed GenAI Topic Studio & Real-Time Entity Synthesizer (Tier 1: OpenRouter BYOK 32-Seed LLM JSON; Tier 2: Live Wikipedia/Wikimedia REST Entity Resolution; Tier 3: 32-Seed Multi-Domain Curated Knowledge Graphs) with automatic real-time seed image lookup.

@@ -1,4 +1,4 @@
-// Version: 3.18.0 | Last Modified: 2026-11-28 22:47 HKT | File: js/version.js | App: VibeBracket Arena
+// Version: 3.26.0 | Last Modified: 2026-12-02 22:52 HKT | File: js/version.js | App: VibeBracket Arena
 /**
  * File: js/version.js
  * Description: Canonical version, build metadata, storage key, and Creator Pro pricing constants for VibeBracket Arena.
@@ -7,6 +7,14 @@
  *   - v2.0.0 (2026-11-13 17:55 HKT): Bumped to Track A v2.0.0.
  *   - v2.9.0 (2026-11-17 22:58 HKT): Bumped to v2.9.0 (POD2-901..905).
  *   - v3.0.0 (2026-11-18 10:28 HKT): Bumped to v3.0.0 (POD2-1001..1005: Closed BUG-P1-20261118-01 & OBS-P3-20261118-01).
+ *   - v3.26.0 (2026-12-02 22:52 HKT): Implemented APPROVED_SPRINT_20261202_058 (POD2A-3601..3605: Next-Duel Matchup Preview Pill, Mascot Mood Expressions Chill/Hyped/Victorious, 1-Tap Crypto-Safe Auto-Pick, 390x844 & Crypto-RNG Gate).
+ *   - v3.25.0 (2026-12-02 10:30 HKT): Implemented APPROVED_SPRINT_20261202_056 (POD2A-3501..3505: Optional 10s Speed Duel Timer Pill, Mascot Crowd Cheer Meter, 1-Tap Undo Last Pick Guard, 390x844 & Undo State Gate).
+ *   - v3.24.0 (2026-12-01 22:48 HKT): Implemented APPROVED_SPRINT_20261201_054 (POD2A-3401..3405: 1-Tap Themed Pack Pills Food/Movies/Games/Music, Compact Topbar Stats Pill, Quick-Pick Mascot Tiebreaker Coin Flip, 390x844 & Crypto-Safe Gate).
+ *   - v3.23.0 (2026-12-01 10:07 HKT): Implemented APPROVED_SPRINT_20261201_052 (POD2A-3301..3305: 1-Tap Duel Reaction Stickers, Compact Round Progress Bar 3/7 or 12/31, CSS-Only Mascot Confetti Burst on Champion Verdict, 390x844 & Reduced-Motion Gate).
+ *   - v3.22.0 (2026-11-30 22:06 HKT): Implemented APPROVED_SPRINT_20261130_050 (POD2A-3201..3205: 1-Tap Custom Duel Link Share via sanitized URL-hash, Quick-Swap Seed Shuffle, Verdict Mascot Card Export Polish, 390x844 & URL-Hash Sanitization Gate).
+ *   - v3.21.0 (2026-11-30 10:48 HKT): Implemented APPROVED_SPRINT_20261130_048 (POD2A-3101..3105: Past Champions Strip last 5 winners, 1-Tap Rematch CTA on Verdict Screen, Mascot Streak Badge, 390x844 Zero-Scroll & Safety Gate).
+ *   - v3.20.0 (2026-11-29 22:50 HKT): Implemented APPROVED_SPRINT_20261129_046 (POD2A-3001..3005: Zero-Dependency WebAudio Tactile Sound FX in js/soundFx.js, Daily 1-Tap Vibe of the Day 8-Seed Card, Topbar Mascot Co-Host Selector Pill, 390x844 & WebAudio Safety Gate).
+ *   - v3.19.0 (2026-11-29 10:45 HKT): Implemented APPROVED_SPRINT_20261129_044 (POD2A-2901..2905: Live Mascot Duel Reactions & Speech Micro-Animations, 1-Tap Quick 8 / Classic 32 Mode Pill, Verdict Screen Mascot Podium & 1-Tap Share, 390x844 Gate).
  *   - v3.18.0 (2026-11-28 22:47 HKT): Implemented APPROVED_SPRINT_20261128_042 (POD2A-2801..2805: Prominent 72px Mascot Hero Stage per FD-P0-20261128-01, Minimal-Word UX & Collapsible More Drawer per FD-P0-20261128-02, Zero-Scroll 390x844 Mobile Priority, Automated Gate & BUILD_ID Parity).
  *   - v3.17.0 (2026-11-28 10:31 HKT): Implemented POD2A-2701..2705 (Oracle Prediction Lock Pre-Match Champion Pick, Interactive Mascot Co-Host Selector, Bracket Progress Milestone Toast at QF/SF/Final, 390x844 Mobile + Mascot SVG + Bookmark Gate).
  *   - v3.16.0 (2026-11-27 22:58 HKT): Implemented FD-P0-20261127-01 (Shared NetHustle Cartoon Mascots: Pip, Mochi, Kitsune, Atlas in js/mascots.js) + POD2A-2601..2605 (Quick-Reaction Matchup Emotes & Reaction Heat Badge, Trophy Cabinet Archive Search, 1-Tap Reset Picks Keep Roster, 390x844 Mobile & SVG Icon Gate).
@@ -28,11 +36,11 @@
  */
 window.VibeVersion = Object.freeze({
   APP_NAME: 'VibeBracket_Arena',
-  VERSION: '3.18.0',
-  APP_VERSION: '3.18.0',
-  BUILD_ID: '20261128_2247',
-  LAST_MODIFIED: '2026-11-28 22:47 HKT',
-  BUILD_TIMESTAMP: '2026-11-28 22:47 HKT',
+  VERSION: '3.26.0',
+  APP_VERSION: '3.26.0',
+  BUILD_ID: '20261202_2252',
+  LAST_MODIFIED: '2026-12-02 22:52 HKT',
+  BUILD_TIMESTAMP: '2026-12-02 22:52 HKT',
   COMPANY: 'NetHustle Software Labs Ltd.',
   MOTTO: 'Make money, Legally, NEVER HARM ANY HUMAN',
   STORAGE_KEY: 'vibebracket_arena_v2_state',

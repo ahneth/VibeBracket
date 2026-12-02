@@ -1,4 +1,4 @@
-// Version: 3.18.0 | Last Modified: 2026-11-28 22:47 HKT | File: js/mascots.js | App: VibeBracket Arena
+// Version: 3.26.0 | Last Modified: 2026-12-02 22:52 HKT | File: js/mascots.js | App: VibeBracket Arena
 /**
  * File: js/mascots.js
  * Description: Shared NetHustle Cartoon Mascot Cast (Pip-Bolt, Snap-Mochi, Neon-Kitsune, Captain Atlas)
@@ -71,10 +71,54 @@ window.VibeMascots = (function () {
     return { ok: true, id: m.id, mood: String(mood || 'happy'), text: textWrap.textContent };
   }
 
+
+  const REACTION_QUIPS = {
+    upset: 'Huge upset!',
+    streak: 'Hot streak!',
+    champion: 'Crown the champ!',
+    pick: 'Nice pick!'
+  };
+
+  function reactToDuelEvent(containerEl, mascotId, eventType) {
+    const evt = REACTION_QUIPS[eventType] ? eventType : 'pick';
+    const quip = REACTION_QUIPS[evt];
+    const id = mascotId || (evt === 'upset' ? 'kitsune' : (evt === 'champion' ? 'atlas' : 'pip'));
+    if (containerEl && containerEl.parentElement) {
+      containerEl.parentElement.setAttribute('data-reaction', evt);
+    }
+    if (!containerEl) return { ok: true, id, eventType: evt, quip };
+    return Object.assign(renderMascotCallout(containerEl, id, quip, evt), { eventType: evt, quip });
+  }
+
+
+  function triggerVerdictConfetti(podiumEl) {
+    if (podiumEl) podiumEl.setAttribute('data-confetti', 'active');
+    return { ok: true, confetti: 'active' };
+  }
+
+
+  const MOOD_LABELS = {
+    chill: '😎 Chill',
+    hyped: '⚡ Hyped',
+    victorious: '👑 Victorious'
+  };
+
+  function setMoodExpression(containerEl, mascotId, mood) {
+    const mKey = MOOD_LABELS[String(mood || '').toLowerCase()] ? String(mood).toLowerCase() : 'chill';
+    const label = MOOD_LABELS[mKey];
+    if (containerEl) {
+      renderMascotCallout(containerEl, mascotId || 'pip', label, mKey);
+    }
+    return { ok: true, mood: mKey, label };
+  }
+
   return {
     CAST,
     getMascot,
     listCast,
+    setMoodExpression,
+    triggerVerdictConfetti,
+    reactToDuelEvent,
     renderMascotCallout
   };
 })();
