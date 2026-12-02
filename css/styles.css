@@ -1,4 +1,4 @@
-/* Version: 3.18.0 | Last Modified: 2026-11-28 22:47 HKT | File: css/styles.css | App: VibeBracket Arena */
+/* Version: 3.26.0 | Last Modified: 2026-12-02 22:52 HKT | File: css/styles.css | App: VibeBracket Arena */
 /*
   File: css/styles.css
   Description: Trendy, WCAG 2.1 AA dark-first glassmorphic design system and visual card layout for VibeBracket Arena.
@@ -1688,3 +1688,158 @@ html[data-reduced-motion="true"] .mascot-svg { animation: none !important; }
   .mascot-hero-banner { padding: 0.45rem 0.65rem; }
   .mascot-svg { width: 64px; height: 64px; }
 }
+
+
+/* POD2A-2901..2903 v3.19.0 Live Mascot Reactions & Verdict Podium */
+@keyframes mascotReactPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.mascot-hero-banner[data-reaction] .mascot-svg {
+  animation: mascotReactPop 0.35s ease-out;
+}
+html[data-reduced-motion="true"] .mascot-hero-banner[data-reaction] .mascot-svg {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascot-hero-banner[data-reaction] .mascot-svg { animation: none !important; }
+}
+.verdict-mascot-podium {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.25), rgba(245, 158, 11, 0.2));
+  border: 1px solid rgba(250, 204, 21, 0.45);
+}
+
+
+/* POD2A-3001..3003 v3.20.0 Vibe of the Day Card & Topbar Mascot Pill */
+.vibe-of-day-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(139, 92, 246, 0.16));
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  font-size: 0.84rem;
+}
+
+
+/* POD2A-3101..3103 v3.21.0 Past Champions Strip & Mascot Streak Badge */
+.past-champions-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.35rem 0.65rem;
+  margin-bottom: 0.45rem;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  font-size: 0.78rem;
+}
+.past-champ-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.16);
+  color: #fde047;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.mascot-streak-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(249, 115, 22, 0.22);
+  color: #fed7aa;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+
+/* POD2A-3301..3303 v3.23.0 Duel Reaction Stickers, Round Progress Bar & Verdict Confetti */
+.round-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+.round-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+}
+.round-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #06b6d4, #facc15);
+  transition: width 0.25s ease;
+}
+.duel-sticker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+@keyframes verdictConfettiPop {
+  0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55); }
+  50% { box-shadow: 0 0 22px 6px rgba(6, 182, 212, 0.45); }
+  100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+}
+.verdict-mascot-podium[data-confetti="active"] {
+  animation: verdictConfettiPop 0.9s ease-out 2;
+}
+html[data-reduced-motion="true"] .verdict-mascot-podium[data-confetti="active"],
+html[data-reduced-motion="true"] .round-progress-fill {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .verdict-mascot-podium[data-confetti="active"],
+  .round-progress-fill { animation: none !important; transition: none !important; }
+}
+
+
+/* POD2A-3401..3403 v3.24.0 Themed Pack Pills & Topbar Stats Pill */
+.themed-pack-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+
+/* POD2A-3501..3502 v3.25.0 10s Blitz Timer Bar & Crowd Hype Meter */
+.blitz-timer-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+.blitz-timer-bar[hidden] { display: none !important; }
+.blitz-timer-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ef4444, #f59e0b);
+  transition: width 1s linear;
+}
+html[data-reduced-motion="true"] .blitz-timer-fill { transition: none !important; }
